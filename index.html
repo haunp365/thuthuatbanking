@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Từ Điển Giải Thuật Tài Chính Ngân Hàng | Finance & Banking Algorithm Dictionary</title>
+    
+    <!-- Highlight.js for syntax highlighting -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/java.min.js"></script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #1e3a8a;
+            --secondary-color: #3b82f6;
+            --accent-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --bg-light: #f8fafc;
+            --bg-dark: #1e293b;
+            --text-dark: #0f172a;
+            --text-light: #64748b;
+            --border-color: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background: var(--bg-light);
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 2rem;
+        }
+
+        /* Sidebar Navigation */
+        .sidebar {
+            position: sticky;
+            top: 2rem;
+            height: fit-content;
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+        }
+
+        .sidebar h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+            border-bottom: 2px solid var(--secondary-color);
+            padding-bottom: 0.5rem;
+        }
+
+        .sidebar ul {
+            list-style: none;
+        }
+
+        .sidebar li {
+            margin-bottom: 0.5rem;
+        }
+
+        .sidebar a {
+            color: var(--text-dark);
+            text-decoration: none;
+            padding: 0.5rem 0.75rem;
+            border-radius: 6px;
+            display: block;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .sidebar a:hover {
+            background: var(--bg-light);
+            color: var(--secondary-color);
+            transform: translateX(5px);
+        }
+
+        /* Main Content */
+        .main-content {
+            background: white;
+            border-radius: 12px;
+            padding: 2.5rem;
+            box-shadow: var(--shadow);
+        }
+
+        /* Case Study Card */
+        .case-study {
+            margin-bottom: 3rem;
+            padding-bottom: 3rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .case-study:last-child {
+            border-bottom: none;
+        }
+
+        .case-study h2 {
+            color: var(--primary-color);
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .case-study h2::before {
+            content: '';
+            width: 6px;
+            height: 32px;
+            background: var(--secondary-color);
+            border-radius: 3px;
+        }
+
+        .case-study h3 {
+            color: var(--text-dark);
+            font-size: 1.3rem;
+            margin: 1.5rem 0 0.75rem 0;
+        }
+
+        .case-study p {
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+            line-height: 1.8;
+        }
+
+        /* Info Box */
+        .info-box {
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+            border-left: 4px solid var(--secondary-color);
+            padding: 1.25rem;
+            margin: 1.5rem 0;
+            border-radius: 8px;
+        }
+
+        .info-box strong {
+            color: var(--primary-color);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Warning Box */
+        .warning-box {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            border-left: 4px solid var(--warning-color);
+            padding: 1.25rem;
+            margin: 1.5rem 0;
+            border-radius: 8px;
+        }
+
+        .warning-box strong {
+            color: #92400e;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Code Block */
+        .code-block {
+            margin: 1.5rem 0;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .code-header {
+            background: var(--bg-dark);
+            color: white;
+            padding: 0.75rem 1rem;
+            font-size: 0.9rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .code-header span {
+            color: var(--accent-color);
+            font-weight: 600;
+        }
+
+        pre {
+            margin: 0;
+            padding: 1.5rem;
+            background: #282c34;
+            overflow-x: auto;
+        }
+
+        code {
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        /* Golden Rules Section */
+        .golden-rules {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        .golden-rules h2 {
+            color: #92400e;
+            margin-bottom: 1.5rem;
+        }
+
+        .rule-item {
+            background: white;
+            padding: 1.25rem;
+            margin-bottom: 1rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--warning-color);
+            box-shadow: var(--shadow);
+        }
+
+        .rule-item h4 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--bg-dark);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                position: static;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8rem;
+            }
+
+            .main-content {
+                padding: 1.5rem;
+            }
+
+            .case-study h2 {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* Print Styles */
+        @media print {
+            .sidebar {
+                display: none;
+            }
+
+            .container {
+                grid-template-columns: 1fr;
+            }
+
+            header {
+                background: white;
+                color: var(--text-dark);
+                border-bottom: 2px solid var(--primary-color);
+            }
+
+            .case-study {
+                page-break-inside: avoid;
+            }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+            height: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-light);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--secondary-color);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-color);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>📚 Từ Điển Giải Thuật Tài Chính Ngân Hàng</h1>
+        <p>Finance & Banking Algorithm Dictionary - Core Algorithmic Pillars</p>
+        <p style="margin-top: 0.5rem; font-size: 0.95rem; opacity: 0.85;">
+            Biên soạn bởi Senior Solutions Architect | 10+ năm kinh nghiệm trong lĩnh vực Finance & Banking
+        </p>
+    </header>
+
+    <div class="container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <h3>📖 Mục Lục</h3>
+            <ul>
+                <li><a href="#case1">1. Core Banking & Ledger</a></li>
+                <li><a href="#case2">2. Payment Routing</a></li>
+                <li><a href="#case3">3. Trading & Matching Engine</a></li>
+                <li><a href="#case4">4. Fraud Detection & Risk</a></li>
+                <li><a href="#case5">5. Quantitative Finance</a></li>
+                <li><a href="#case6">6. Cryptography & Security</a></li>
+                <li><a href="#golden-rules">⭐ 5 Quy Tắc Vàng</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            
+            <!-- Case Study 1 -->
+            <section id="case1" class="case-study">
+                <h2>Case Study 1: Core Banking & Ledger</h2>
+                
+                <h3>🎯 Vấn Đề</h3>
+                <p>Làm thế nào để chuyển tiền giữa 2 tài khoản trong môi trường đa luồng (multi-threading) mà không bị race condition (trùng lặp giao dịch, âm tiền), đồng thời đảm bảo độ chính xác tuyệt đối về số học?</p>
+                
+                <h3>🔧 Giải Thuật / Mô Hình</h3>
+                <div class="info-box">
+                    <strong>Các kỹ thuật cốt lõi:</strong>
+                    <ul style="margin-top: 0.5rem; margin-left: 1.5rem;">
+                        <li><strong>Concurrency Control:</strong> Optimistic/Pessimistic Locking (Sử dụng <code>ReentrantLock</code> hoặc CAS)</li>
+                        <li><strong>Numerical Algorithm:</strong> Không bao giờ dùng <code>double/float</code>. Bắt buộc dùng <code>BigDecimal</code> hoặc số nguyên lưu trữ ở đơn vị nhỏ nhất (cents)</li>
+                        <li><strong>Deadlock Prevention:</strong> Khóa theo thứ tự ID tài khoản</li>
+                    </ul>
+                </div>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span>Java</span>
+                        <span>Thread-Safe Wallet Transfer</span>
+                    </div>
+                    <pre><code class="language-java">import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.util.concurrent.locks.ReentrantLock;
+
+public class CoreBankingLedger {
+    
+    public static class Account {
+        private final String accountId;
+        private BigDecimal balance;
+        private final ReentrantLock lock = new ReentrantLock();
+
+        public Account(String accountId, BigDecimal initialBalance) {
+            this.accountId = accountId;
+            this.balance = initialBalance;
+        }
+
+        // Thuật toán khóa theo thứ tự ID để tránh Deadlock
+        public static void transfer(Account from, Account to, BigDecimal amount) {
+            if (amount.compareTo(BigDecimal.ZERO) &lt;= 0) 
+                throw new IllegalArgumentException();
+
+            // Sắp xếp thứ tự khóa để tránh deadlock
+            Account firstLock = from.accountId.compareTo(to.accountId) &lt; 0 ? from : to;
+            Account secondLock = from.accountId.compareTo(to.accountId) &lt; 0 ? to : from;
+
+            firstLock.lock.lock();
+            try {
+                secondLock.lock.lock();
+                try {
+                    if (from.balance.compareTo(amount) &lt; 0) {
+                        throw new RuntimeException("Insufficient funds");
+                    }
+                    from.balance = from.balance.subtract(amount);
+                    to.balance = to.balance.add(amount);
+                } finally {
+                    secondLock.lock.unlock();
+                }
+            } finally {
+                firstLock.lock.unlock();
+            }
+        }
+    }
+}</code></pre>
+                </div>
+
+                <div class="warning-box">
+                    <strong>💡 Góc nhìn thực chiến:</strong>
+                    Ở các hệ thống Core Banking hiện đại (như LMAX Architecture), người ta không dùng Lock. Họ dùng <strong>Disruptor Pattern</strong> (Ring Buffer) để xử lý bất đồng bộ không khóa (lock-free), đảm bảo hàng triệu TPS (Transactions Per Second).
+                </div>
+            </section>
+
+            <!-- Case Study 2 -->
+            <section id="case2" class="case-study">
+                <h2>Case Study 2: Payment Routing</h2>
+                
+                <h3>🎯 Vấn Đề</h3>
+                <p>Khi gửi tiền từ Việt Nam sang Châu Phi, hệ thống cần tìm con đường đi qua các ngân hàng đại lý (Correspondent Banks) hoặc mạng lưới Crypto (như Ripple/Stellar) sao cho <strong>phí giao dịch (fee) thấp nhất</strong> và <strong>thời gian nhanh nhất</strong>.</p>
+                
+                <h3>🔧 Giải Thuật</h3>
+                <div class="info-box">
+                    <strong>Dijkstra's Algorithm</strong>
+                    <p style="margin-top: 0.5rem;">Tìm đường đi ngắn nhất trên đồ thị có trọng số. Trong ngữ cảnh này, trọng số là phí giao dịch hoặc thời gian xử lý.</p>
+                </div>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span>Java</span>
+                        <span>Dijkstra cho Payment Gateway</span>
+                    </div>
+                    <pre><code class="language-java">import java.util.*;
+
+public class PaymentRouting {
+    // Đồ thị: Key là Ngân hàng, Value là List các cạnh (Ngân hàng đích, Phí)
+    private Map&lt;String, List&lt;int[]&gt;&gt; graph = new HashMap&lt;&gt;();
+
+    public void addRoute(String from, String to, int fee) {
+        graph.computeIfAbsent(from, k -&gt; new ArrayList&lt;&gt;()).add(new int[]{to.hashCode(), fee});
+    }
+
+    // Thuật toán Dijkstra tìm đường đi tốn ít phí nhất
+    public List&lt;String&gt; findCheapestRoute(String source, String destination, Map&lt;Integer, String&gt; idToName) {
+        Map&lt;Integer, Integer&gt; minFee = new HashMap&lt;&gt;();
+        Map&lt;Integer, String&gt; parent = new HashMap&lt;&gt;();
+        PriorityQueue&lt;int[]&gt; pq = new PriorityQueue&lt;&gt;(Comparator.comparingInt(a -&gt; a[1]));
+
+        minFee.put(source.hashCode(), 0);
+        pq.offer(new int[]{source.hashCode(), 0});
+
+        while (!pq.isEmpty()) {
+            int[] current = pq.poll();
+            int u = current[0];
+
+            if (u == destination.hashCode()) break;
+
+            for (int[] edge : graph.getOrDefault(idToName.get(u), Collections.emptyList())) {
+                int v = edge[0];
+                int weight = edge[1];
+                if (minFee.getOrDefault(u, Integer.MAX_VALUE) + weight &lt; minFee.getOrDefault(v, Integer.MAX_VALUE)) {
+                    minFee.put(v, minFee.get(u) + weight);
+                    parent.put(idToName.get(v), idToName.get(u));
+                    pq.offer(new int[]{v, minFee.get(v)});
+                }
+            }
+        }
+        // Logic traceback đường đi từ parent
+        return Collections.emptyList(); 
+    }
+}</code></pre>
+                </div>
+            </section>
+
+            <!-- Case Study 3 -->
+            <section id="case3" class="case-study">
+                <h2>Case Study 3: Trading & Matching Engine</h2>
+                
+                <h3>🎯 Vấn Đề</h3>
+                <p>Khớp lệnh mua/bán cổ phiếu hoặc Crypto theo nguyên tắc <strong>Price-Time Priority</strong> (Ưu tiên giá tốt nhất, nếu cùng giá thì ưu tiên thời gian đến trước).</p>
+                
+                <h3>🔧 Giải Thuật</h3>
+                <div class="info-box">
+                    <strong>Cấu trúc dữ liệu tối ưu:</strong>
+                    <ul style="margin-top: 0.5rem; margin-left: 1.5rem;">
+                        <li><strong>TreeMap:</strong> Tự động sắp xếp giá (Buy: Descending, Sell: Ascending)</li>
+                        <li><strong>Priority Queue / Linked List:</strong> Lưu trữ Order theo từng mức giá (Price Level)</li>
+                        <li><strong>FIFO Queue:</strong> Đảm bảo thứ tự thời gian trong cùng mức giá</li>
+                    </ul>
+                </div>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span>Java</span>
+                        <span>Matching Engine (Order Book)</span>
+                    </div>
+                    <pre><code class="language-java">import java.util.*;
+
+public class MatchingEngine {
+    // TreeMap tự động sort: Buy (Descending), Sell (Ascending)
+    private TreeMap&lt;BigDecimal, Queue&lt;Order&gt;&gt; buyOrders = new TreeMap&lt;&gt;(Comparator.reverseOrder());
+    private TreeMap&lt;BigDecimal, Queue&lt;Order&gt;&gt; sellOrders = new TreeMap&lt;&gt;();
+
+    public void placeOrder(Order order) {
+        if (order.side == Side.BUY) {
+            matchOrder(order, sellOrders, true);
+            if (order.quantity &gt; 0) addOrder(buyOrders, order);
+        } else {
+            matchOrder(order, buyOrders, false);
+            if (order.quantity &gt; 0) addOrder(sellOrders, order);
+        }
+    }
+
+    private void matchOrder(Order incoming, TreeMap&lt;BigDecimal, Queue&lt;Order&gt;&gt; oppositeBook, boolean isBuy) {
+        while (incoming.quantity &gt; 0 && !oppositeBook.isEmpty()) {
+            Map.Entry&lt;BigDecimal, Queue&lt;Order&gt;&gt; bestPriceEntry = oppositeBook.firstEntry();
+            BigDecimal bestPrice = bestPriceEntry.getKey();
+            
+            // Kiểm tra điều kiện khớp lệnh
+            boolean canMatch = isBuy ? incoming.price.compareTo(bestPrice) &gt;= 0 
+                                     : incoming.price.compareTo(bestPrice) &lt;= 0;
+            if (!canMatch) break;
+
+            Queue&lt;Order&gt; ordersAtPrice = bestPriceEntry.getValue();
+            while (incoming.quantity &gt; 0 && !ordersAtPrice.isEmpty()) {
+                Order resting = ordersAtPrice.peek();
+                int matchQty = Math.min(incoming.quantity, resting.quantity);
+                
+                resting.quantity -= matchQty;
+                incoming.quantity -= matchQty;
+                // Emit Trade Event: Execute at bestPrice, quantity = matchQty
+                
+                if (resting.quantity == 0) ordersAtPrice.poll();
+            }
+            if (ordersAtPrice.isEmpty()) oppositeBook.remove(bestPrice);
+        }
+    }
+    
+    private void addOrder(TreeMap&lt;BigDecimal, Queue&lt;Order&gt;&gt; book, Order order) {
+        book.computeIfAbsent(order.price, k -&gt; new LinkedList&lt;&gt;()).add(order);
+    }
+}</code></pre>
+                </div>
+            </section>
+
+            <!-- Case Study 4 -->
+            <section id="case4" class="case-study">
+                <h2>Case Study 4: Fraud Detection & Risk</h2>
+                
+                <h3>🎯 Vấn Đề</h3>
+                <p>Làm sao để phát hiện một giao dịch rút tiền / chuyển khoản là bất thường (ví dụ: đột nhiên giao dịch 500 triệu trong khi lịch sử chỉ giao dịch 2 triệu) ngay trong vòng &lt; 50ms?</p>
+                
+                <h3>🔧 Giải Thuật</h3>
+                <div class="info-box">
+                    <strong>Z-Score (Statistical Anomaly Detection)</strong>
+                    <p style="margin-top: 0.5rem;">Sử dụng <strong>Welford's Online Algorithm</strong> để tính Mean và Variance theo thời gian thực với bộ nhớ O(1). Phù hợp cho Real-time Streaming.</p>
+                </div>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span>Java</span>
+                        <span>Real-time Velocity & Anomaly Check</span>
+                    </div>
+                    <pre><code class="language-java">public class FraudDetectionEngine {
+    
+    // Thuật toán Welford's Online để tính Mean và Variance theo thời gian thực (O(1) memory)
+    private int count = 0;
+    private double mean = 0;
+    private double m2 = 0;
+
+    public void recordTransaction(double amount) {
+        count++;
+        double delta = amount - mean;
+        mean += delta / count;
+        double delta2 = amount - mean;
+        m2 += delta * delta2;
+    }
+
+    public double getStandardDeviation() {
+        return Math.sqrt(m2 / (count - 1));
+    }
+
+    // Kiểm tra giao dịch mới có phải gian lận không
+    public boolean isAnomaly(double newTransactionAmount, double thresholdZScore) {
+        if (count &lt; 10) return false; // Cần đủ sample size
+        
+        double stdDev = getStandardDeviation();
+        if (stdDev == 0) return false;
+
+        double zScore = (newTransactionAmount - mean) / stdDev;
+        
+        // Nếu Z-score &gt; 3 (hoặc ngưỡng nghiệp vụ), coi là bất thường (Outlier)
+        return Math.abs(zScore) &gt; thresholdZScore; 
+    }
+}</code></pre>
+                </div>
+
+                <div class="warning-box">
+                    <strong>💡 Góc nhìn thực chiến:</strong>
+                    Trong thực tế, Fraud Detection hiện đại dùng <strong>Machine Learning (Graph Neural Networks)</strong> để phát hiện Syndicate Fraud (Gian lận mạng lưới), nhưng Z-Score / Markov Chains vẫn là lớp lọc (filter) đầu tiên ở tầng Edge để giảm tải cho ML Model.
+                </div>
+            </section>
+
+            <!-- Case Study 5 -->
+            <section id="case5" class="case-study">
+                <h2>Case Study 5: Quantitative Finance</h2>
+                
+                <h3>🎯 Vấn Đề</h3>
+                <p>Định giá quyền chọn (Options Pricing) hoặc tính toán rủi ro tối đa (Value at Risk - VaR) khi thị trường biến động.</p>
+                
+                <h3>🔧 Giải Thuật</h3>
+                <div class="info-box">
+                    <strong>Monte Carlo Simulation</strong>
+                    <p style="margin-top: 0.5rem;">Mô phỏng ngẫu nhiên dựa trên <strong>Geometric Brownian Motion</strong> để ước tính giá trị kỳ vọng của các công cụ tài chính phức tạp.</p>
+                </div>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span>Java</span>
+                        <span>Monte Carlo cho Options Pricing</span>
+                    </div>
+                    <pre><code class="language-java">import java.util.Random;
+
+public class QuantitativeFinance {
+    
+    // Định giá quyền chọn Châu Âu (European Call Option) bằng Monte Carlo
+    public double priceOptionMonteCarlo(double spotPrice, double strikePrice, double riskFreeRate, 
+                                        double volatility, double timeToMaturity, int simulations) {
+        Random random = new Random();
+        double sumPayoffs = 0.0;
+        double drift = (riskFreeRate - 0.5 * Math.pow(volatility, 2)) * timeToMaturity;
+        double shockCoeff = volatility * Math.sqrt(timeToMaturity);
+
+        for (int i = 0; i &lt; simulations; i++) {
+            // Box-Muller transform để tạo phân phối chuẩn tắc (Gaussian)
+            double z = random.nextGaussian(); 
+            double simulatedPrice = spotPrice * Math.exp(drift + shockCoeff * z);
+            
+            // Payoff của Call Option: Max(S - K, 0)
+            double payoff = Math.max(simulatedPrice - strikePrice, 0.0);
+            sumPayoffs += payoff;
+        }
+
+        // Discount về hiện tại (Present Value)
+        double expectedPayoff = sumPayoffs / simulations;
+        return expectedPayoff * Math.exp(-riskFreeRate * timeToMaturity);
+    }
+}</code></pre>
+                </div>
+            </section>
+
+            <!-- Case Study 6 -->
+            <section id="case6" class="case-study">
+                <h2>Case Study 6: Cryptography & Security</h2>
+                
+                <h3>🎯 Vấn Đề</h3>
+                <p>Đảm bảo một giao dịch chuyển tiền không bị sửa đổi (tampered) trên đường truyền và chứng minh được người ký đúng là chủ tài khoản.</p>
+                
+                <h3>🔧 Giải Thuật</h3>
+                <div class="info-box">
+                    <strong>HMAC (Hash-based Message Authentication Code)</strong>
+                    <p style="margin-top: 0.5rem;">Kết hợp <strong>SHA-256</strong> với khóa bí mật để tạo chữ ký số, đảm bảo tính toàn vẹn và xác thực của giao dịch.</p>
+                </div>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span>Java</span>
+                        <span>Transaction Integrity & Signing</span>
+                    </div>
+                    <pre><code class="language-java">import javax.crypto.Mac;
+import javax.crypto.spec.SecretKeySpec;
+import java.nio.charset.StandardCharsets;
+import java.util.Base64;
+
+public class SecurityGateway {
+
+    public static String generateHMAC(String secretKey, String transactionPayload) throws Exception {
+        Mac sha256_HMAC = Mac.getInstance("HmacSHA256");
+        SecretKeySpec secret_key = new SecretKeySpec(secretKey.getBytes(StandardCharsets.UTF_8), "HmacSHA256");
+        sha256_HMAC.init(secret_key);
+
+        byte[] hash = sha256_HMAC.doFinal(transactionPayload.getBytes(StandardCharsets.UTF_8));
+        return Base64.getEncoder().encodeToString(hash);
+    }
+
+    public static void main(String[] args) throws Exception {
+        String secret = "NganHang_Secret_Key_123";
+        String payload = "TxID=999;From=ACC1;To=ACC2;Amount=1000000;Currency=VND";
+        
+        String signature = generateHMAC(secret, payload);
+        System.out.println("Chữ ký số (HMAC-SHA256): " + signature);
+        
+        // Nếu hacker sửa Amount=9999999, hệ thống chỉ cần hash lại 
+        // và so sánh signature sẽ thấy ngay sự bất hợp lệ.
+    }
+}</code></pre>
+                </div>
+            </section>
+
+            <!-- Golden Rules Section -->
+            <section id="golden-rules" class="golden-rules">
+                <h2>⭐ 5 Quy Tắc Vàng Từ Kinh Nghiệm Thực Chiến</h2>
+                
+                <div class="rule-item">
+                    <h4>1. Absolute Precision (Độ chính xác tuyệt đối)</h4>
+                    <p><strong>KHÔNG BAO GIỜ</strong> dùng <code>float</code> hay <code>double</code> cho tiền tệ. Lỗi làm tròn số học (Floating point error) có thể khiến hệ thống kế toán lệch hàng tỷ đồng sau hàng triệu giao dịch.</p>
+                    <p style="margin-top: 0.5rem;"><strong>Giải pháp:</strong> Dùng <code>BigDecimal</code> (Java) hoặc lưu trữ dưới dạng <code>long</code> (đơn vị: cents / xu).</p>
+                </div>
+
+                <div class="rule-item">
+                    <h4>2. Idempotency (Tính bất biến)</h4>
+                    <p>Mạng lưới ngân hàng rất hay bị timeout. Client sẽ gửi retry request. Nếu không có thuật toán <strong>Idempotency Key</strong> (thường dùng Redis/DB để check <code>TransactionID</code>), khách hàng sẽ bị trừ tiền 2-3 lần cho 1 giao dịch.</p>
+                </div>
+
+                <div class="rule-item">
+                    <h4>3. Event Sourcing & CQRS</h4>
+                    <p>Trong Core Banking, chúng ta không chỉ lưu <code>Balance = 100</code>. Chúng ta lưu chuỗi vô hạn các sự kiện: <code>+50, -20, +70</code>. Balance chỉ là kết quả của việc replay lại các events này. Đây là thuật toán nền tảng của Audit Trail.</p>
+                </div>
+
+                <div class="rule-item">
+                    <h4>4. Clock Synchronization (Đồng bộ thời gian)</h4>
+                    <p>Trong Trading (HFT) hoặc Payment, thời gian là tiền bạc. Thuật toán <strong>NTP (Network Time Protocol)</strong> và <strong>Logical Clocks (Lamport/Vector Clocks)</strong> được dùng để xác định thứ tự giao dịch trên toàn hệ thống phân tán.</p>
+                </div>
+
+                <div class="rule-item">
+                    <h4>5. Graceful Degradation & Circuit Breaker</h4>
+                    <p>Khi hệ thống Fraud Detection (ML) bị quá tải, thuật toán phải tự động fallback về Rule-based (Z-score) để không block luồng giao dịch tổng thể (Sử dụng pattern Resilience4j).</p>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Finance & Banking Algorithm Dictionary</p>
+        <p style="margin-top: 0.5rem; opacity: 0.8; font-size: 0.9rem;">
+            Tài liệu tham khảo cho lập trình viên Finance & Banking | Version 1.0
+        </p>
+    </footer>
+
+    <script>
+        // Initialize syntax highlighting
+        hljs.highlightAll();
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add active state to sidebar links on scroll
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.sidebar a');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.style.background = '';
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.style.background = 'var(--bg-light)';
+                    link.style.color = 'var(--secondary-color)';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
